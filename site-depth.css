@@ -1,0 +1,18 @@
+/* Fine-pointer enhancement only. No animation is required to understand the page. */
+.site-pointer-light{position:fixed;left:0;top:0;width:220px;height:220px;
+ border-radius:50%;pointer-events:none;z-index:30;opacity:0;will-change:transform;
+ background:radial-gradient(circle,#fff4c94d 0%,#b4e8d32e 30%,#94d4c417 48%,transparent 72%);
+ mix-blend-mode:soft-light;transition:opacity .22s ease;
+}
+.site-pointer-light.is-visible{opacity:.85}
+.depth-host{overflow:hidden}
+.depth-host img{transition:transform .32s cubic-bezier(.2,.7,.25,1),filter .25s ease}
+.depth-host.depth-active img{
+ transform:perspective(1000px) translate3d(var(--depth-x,0px),var(--depth-y,0px),0)
+  rotateX(var(--depth-rx,0deg)) rotateY(var(--depth-ry,0deg)) scale(1.035)!important;
+}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+ .site-pointer-light{display:none!important}
+ .depth-host img{transition:none!important}
+ .depth-host.depth-active img{transform:none!important}
+}

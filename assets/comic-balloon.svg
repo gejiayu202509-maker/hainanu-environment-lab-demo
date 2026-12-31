@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 180" preserveAspectRatio="none">
+ <defs><linearGradient id="paper" x2=".85" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#f8efd9"/></linearGradient></defs>
+ <path d="M258 5C388 3 491 22 495 82c4 51-95 83-218 86-55 2-106-3-147-13L8 176l66-36C30 127 7 107 7 82 7 31 116 6 258 5Z"
+  fill="url(#paper)" stroke="#263d37" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>

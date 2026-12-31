@@ -1,0 +1,43 @@
+/* A single spectral glint crosses the top edge; the page itself stays stable. */
+@view-transition { navigation:none; }
+.flow-prism {
+  position:fixed;top:0;left:0;width:100%;height:5.5px;overflow:hidden;
+  z-index:2147483646;pointer-events:none;contain:paint;
+}
+.flow-prism>i {
+  display:block;position:absolute;top:0;left:0;width:82%;height:5px;
+  transform:translate3d(-112%,0,0);will-change:transform;
+  animation:prism-sweep 620ms linear var(--prism-delay,0ms) both;
+}
+.flow-prism[data-dir="back"]>i { animation-direction:reverse; }
+.flow-prism>i::before,.flow-prism>i::after,.flow-prism b {
+  content:"";position:absolute;display:block;left:0;width:100%;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,#906bff 13%,#387cff 26%,#25d8df 40%,#73eaa1 54%,#f3df66 68%,#ff9864 81%,#f365a6 91%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 85%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 13%,#000 85%,transparent);
+}
+.flow-prism>i::before { top:.5px;height:3.5px;filter:blur(1.5px);opacity:.75; }
+.flow-prism>i::after { top:1px;height:.75px;filter:blur(.1px);opacity:1; }
+.flow-prism b { top:2px;height:.25px;opacity:.28;filter:blur(.2px); }
+@keyframes prism-sweep {
+  0% { transform:translate3d(-112%,0,0);opacity:0; }
+  12% { opacity:1; }
+  84% { opacity:1; }
+  100% { transform:translate3d(137%,0,0);opacity:0; }
+}
+.flow-loading {
+  position:fixed;top:5.5px;left:0;width:100%;height:1px;z-index:2147483645;
+  overflow:hidden;pointer-events:none;
+}
+.flow-loading::after {
+  content:"";display:block;width:20%;height:100%;
+  background:linear-gradient(90deg,transparent,#70b9a2,transparent);
+  animation:flow-progress 1s ease-in-out infinite;
+}
+@keyframes flow-progress { from { transform:translateX(-110%) } to { transform:translateX(600%) } }
+@media (prefers-reduced-motion:reduce) {
+  .flow-prism { display:none!important; }
+  html[data-prism-arrival] .hero-media,html[data-prism-arrival] .r-hero-image,
+  html[data-prism-arrival] .join-hero-art img,html[data-prism-arrival] .ex-image-layer.is-active img,
+  .flow-loading::after { animation:none!important; }
+}

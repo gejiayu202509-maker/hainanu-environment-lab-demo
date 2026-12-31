@@ -1,0 +1,41 @@
+/* A consistent, rectangular light-grey studio treatment for real portraits. */
+.people-page .p-real-portrait,
+.person-page .p-profile-portrait:has(img[src$="-studio.webp"]),
+.person-page .p-profile-portrait:has(img[src$="chengjun-ge-profile.webp"]){
+ background:#e1e1e3!important;border:0!important;border-radius:0!important;
+ padding:0!important;box-shadow:none!important;overflow:hidden;
+}
+.people-page .p-real-portrait img,
+.person-page .p-profile-portrait:has(img[src$="-studio.webp"]) img,
+.person-page .p-profile-portrait:has(img[src$="chengjun-ge-profile.webp"]) img{
+ display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+ object-position:center 35%;border:0;border-radius:0;filter:none;background:#e1e1e3;
+}
+.people-page .p-member>.p-real-portrait img{height:100%}
+.people-page .p-portrait-placeholder,.person-page .p-portrait-placeholder{
+ background:linear-gradient(145deg,#eeeeef,#dedee1)!important;color:#64666b!important;
+ border-radius:0!important;
+}
+.people-page .p-portrait-placeholder>span,.person-page .p-portrait-placeholder>span{color:#64666b!important}
+
+/* Official faculty photographs: preserve the original image and its proportions. */
+.people-page .official-portrait,.person-page .official-portrait{
+ background:#e5e5e7!important;border:0!important;border-radius:0!important;padding:0!important;
+}
+.people-page .official-portrait img,.person-page .official-portrait img{
+ display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;
+ background:#e5e5e7;
+}
+.person-page .p-profile-portrait.official-portrait{aspect-ratio:4/5}
+/* Match the neutral backdrop used for the faculty portrait series. */
+.person-page .p-profile-portrait:has(img[src$="-gray.webp"]),
+.people-page .p-real-portrait:has(img[src$="-gray.webp"]){
+ background:#797883!important;border:0!important;border-radius:0!important;
+ padding:0!important;box-shadow:none!important;overflow:hidden;
+}
+.person-page .p-profile-portrait:has(img[src$="-gray.webp"]) img,
+.people-page .p-real-portrait img[src$="-gray.webp"]{
+ display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;
+ object-position:center;background:#797883;border:0;border-radius:0;
+}
+.people-page .p-member .p-real-portrait img[src$="-gray.webp"]{height:100%}

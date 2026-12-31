@@ -1,0 +1,87 @@
+/* Home / Research: editorial depth, tactile controls, no page-covering layers. */
+@media (prefers-reduced-motion: no-preference) {
+  /* The orchestrator reveals the group; these children arrive in reading order. */
+  .home-page .hero-content[data-ui-state="shown"] > *,
+  .research-page .r-hero-main[data-ui-state="shown"] > * {
+    animation: hr-copy-in 620ms cubic-bezier(.19,.72,.22,1) both;
+  }
+  .home-page .hero-content[data-ui-state="shown"] > :nth-child(1),
+  .research-page .r-hero-main[data-ui-state="shown"] > :nth-child(1) { animation-delay: 20ms; }
+  .home-page .hero-content[data-ui-state="shown"] > :nth-child(2),
+  .research-page .r-hero-main[data-ui-state="shown"] > :nth-child(2) { animation-delay: 90ms; }
+  .home-page .hero-content[data-ui-state="shown"] > :nth-child(3),
+  .research-page .r-hero-main[data-ui-state="shown"] > :nth-child(3) { animation-delay: 165ms; }
+  .home-page .hero-content[data-ui-state="shown"] > :nth-child(4),
+  .research-page .r-hero-main[data-ui-state="shown"] > :nth-child(4) { animation-delay: 235ms; }
+  .home-page .hero-content[data-ui-state="shown"] > :nth-child(5) { animation-delay: 305ms; }
+
+  .home-page .hero:has(.hero-content[data-ui-state="shown"]) .hero-media video,
+  .research-page .research-intro:has(.r-hero-main[data-ui-state="shown"]) .r-hero-image img {
+    animation: hr-lens-in 1250ms cubic-bezier(.18,.75,.26,1) both;
+  }
+  .research-page .r-path-steps[data-ui-state="shown"] > .r-step,
+  .research-page .r-ecosystems[data-ui-state="shown"] > .r-habitat {
+    animation: hr-tile-in 560ms cubic-bezier(.2,.68,.26,1) both;
+    animation-delay: calc(55ms * var(--hr-order, 0));
+  }
+  .research-page .r-path-steps > :nth-child(2),
+  .research-page .r-ecosystems > :nth-child(2) { --hr-order: 1; }
+  .research-page .r-path-steps > :nth-child(3),
+  .research-page .r-ecosystems > :nth-child(3) { --hr-order: 2; }
+  .research-page .r-path-steps > :nth-child(4),
+  .research-page .r-ecosystems > :nth-child(4) { --hr-order: 3; }
+
+  .research-page .r-direction-photo img,
+  .research-page .r-study-photo img,
+  .research-page .r-mobile-scene-panel img {
+    transition: scale 620ms cubic-bezier(.2,.72,.25,1), filter 350ms ease;
+  }
+  .research-page .r-direction-photo:hover img,
+  .research-page .r-study-photo:hover img { scale: 1.035; }
+  .research-page .r-habitat:focus-visible,
+  .research-page .r-step:focus-visible,
+  .home-page .explore:focus-visible {
+    outline: 2px solid #d6b57f; outline-offset: 3px;
+  }
+  .home-page .explore,
+  .research-page .r-inline,
+  .research-page .r-hero-cta {
+    transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  }
+  .home-page .explore .route-arrow,
+  .research-page .r-hero-cta span {
+    transition: transform 300ms cubic-bezier(.2,.72,.26,1);
+  }
+  .home-page .explore:hover .route-arrow,
+  .home-page .explore:focus-visible .route-arrow { transform: translateX(4px); }
+  .research-page .r-hero-cta:hover span,
+  .research-page .r-hero-cta:focus-visible span { transform: translateY(3px); }
+}
+@keyframes hr-copy-in {
+  from { opacity: .12; transform: translate3d(0,20px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes hr-lens-in {
+  from { transform: scale(1.09) translate3d(0,0,0); }
+  to { transform: scale(1) translate3d(0,0,0); }
+}
+@keyframes hr-tile-in {
+  from { opacity: .18; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@media (max-width: 720px) {
+  @keyframes hr-copy-in {
+    from { opacity: .3; transform: translate3d(0,12px,0); }
+    to { opacity: 1; transform: translate3d(0,0,0); }
+  }
+  .home-page .hero-content[data-ui-state="shown"] > *,
+  .research-page .r-hero-main[data-ui-state="shown"] > * { animation-duration: 440ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-content > *,
+  .research-page .r-hero-main > *,
+  .research-page .r-path-steps > .r-step,
+  .research-page .r-ecosystems > .r-habitat,
+  .home-page .hero-media video,
+  .research-page .r-hero-image img { animation: none !important; transition: none !important; }
+}

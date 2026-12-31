@@ -1,0 +1,329 @@
+/* Watershed field experience: one landscape, one local guide, one clear outcome. */
+.eco-lab-page{color:#243b38;background:radial-gradient(ellipse at 92% 10%,#c6dedb,transparent 36%),radial-gradient(ellipse at 8% 55%,#e9d8b7,transparent 43%),linear-gradient(140deg,#f8f0df,#e4ebe1 52%,#f2e4cb)!important}
+.eco-lab-page .header{background:linear-gradient(110deg,#f5eddef5,#e2eae2f5 75%,#d6e3def5)!important;color:#213b35}
+.lab-main{width:min(1220px,89vw);margin:auto;padding:calc(84px + clamp(28px,4vw,62px)) 0 60px}
+.lab-intro{padding-bottom:clamp(22px,3vw,40px);border-bottom:1px solid #adbcad}
+.lab-kicker{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.13em;color:#775d3c;margin:0 0 8px}
+.lab-intro .lab-kicker{display:flex;align-items:center;gap:12px}
+.lab-intro .lab-kicker span{width:26px;height:1px;background:#a47c46}
+.lab-intro h1,.lab-section-title h2,.speech-bubble h3{
+ font-family:"Songti SC","STSong",Arial,serif;font-weight:550;letter-spacing:-.04em;line-height:1.2;color:#253c3b;
+}
+.lab-intro h1{font-size:clamp(42px,6vw,82px);margin:7px 0 12px}
+.lab-lead{max-width:65ch;color:#425b56;font-size:clamp(16px,1.5vw,20px);line-height:1.75;margin:0}
+.lab-steps{display:flex;flex-wrap:wrap;gap:10px 25px;list-style:none;padding:0;margin:16px 0 0;color:#465b52;font-size:14px}
+.lab-steps li{display:flex;align-items:center;gap:8px}.lab-steps b{font:600 11px Arial;color:#8b6842}
+.lab-map-section,.lab-plan,.lab-result{padding-top:clamp(26px,3.8vw,48px);scroll-margin-top:92px}
+.lab-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.lab-section-title h2{font-size:clamp(27px,3.3vw,46px);margin:0}
+.lab-section-title>p,.lab-help{color:#4d625b;line-height:1.7;margin:0}
+.watershed-photo{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1942/809;
+ border:1px solid #829b8d;background:linear-gradient(135deg,#94b081,#398b93)}
+.watershed-photo .watershed-image{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.watershed-photo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,#102e361a,transparent 28%,transparent 75%,#15352a22)}
+.scene-specks{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.scene-speck{position:absolute;width:var(--size,3px);height:var(--size,3px);border-radius:50%;
+ opacity:.78;box-shadow:0 0 4px #fff8;transition:opacity .6s ease;animation:water-drift 4s ease-in-out var(--delay,0s) infinite alternate}
+.scene-speck.nutrient,.nutrient-dot{background:#80e0df}
+.scene-speck.plastic,.plastic-dot{background:#f4cb75}
+.scene-speck.is-muted{opacity:0}
+@keyframes water-drift{to{transform:translate(4px,-2px)}}
+.scene-pin{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;
+ border:1px solid #f0e6cfb0;border-radius:24px;background:linear-gradient(125deg,#173a35ed,#254d50e8);
+ color:#fff5df;font:600 14px/1.2 Arial,sans-serif;white-space:nowrap;cursor:pointer;
+ box-shadow:0 3px 12px #102b2a55;transform:translate(-50%,-50%)}
+.scene-pin b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+ border:1px solid #e8dab4;font:600 13px Arial}
+.scene-pin[aria-pressed=true]{background:linear-gradient(125deg,#775632,#a17a44);border-color:#fff1cb}
+.pin-farm{left:17%;top:72%}.pin-mangrove{left:55%;top:32%}.pin-coast{left:87%;top:65%}
+.scene-legend{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px 18px;margin:8px 0 0;color:#52665d;font-size:12px}
+.scene-legend span,.zone-change span{display:inline-flex;align-items:center;gap:6px}
+.scene-legend i,.zone-change i{width:9px;height:9px;display:inline-block;border-radius:50%;border:1px solid #55716d66}
+.scene-mode{display:flex;align-items:center;gap:4px;margin-top:10px;color:#4e6157;font-size:14px}
+.scene-mode[hidden],.zone-change[hidden],.lab-result[hidden],.lab-plan[hidden]{display:none!important}
+.scene-mode>span{margin-right:8px}
+.scene-mode button,.lab-quiet{font:600 14px/1.4 Arial,sans-serif;color:#40584d;border:1px solid #a6b7a7;background:transparent;cursor:pointer;min-height:40px;padding:7px 13px}
+.scene-mode button[aria-pressed=true]{background:linear-gradient(130deg,#d6e5d7,#bcd6c8);border-color:#648878;color:#233e35}
+.zone-story{display:grid;grid-template-columns:clamp(104px,15vw,180px) minmax(0,1fr);align-items:center;
+ gap:clamp(12px,2.4vw,30px);padding:clamp(12px,2vw,24px);margin-top:12px;
+ background:radial-gradient(ellipse at 8% 70%,#d9e5c8,transparent 35%),linear-gradient(130deg,#f5ecd8,#e1e9df);
+ border:1px solid #b8c5b5;border-left:2px solid #ab8a54}
+.character-stand{display:grid;place-items:center;min-width:0;align-self:stretch;
+ background:radial-gradient(ellipse at center,#d8e3c9 0%,transparent 67%)}
+.character-stand img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+.speech-wrap{min-width:0}.speech-wrap .lab-kicker{margin:0 0 7px}
+.speech-bubble{position:relative;background:linear-gradient(135deg,#fff8e8,#f4efdd);
+ border:1px solid #c9c5aa;padding:clamp(13px,2.2vw,25px);color:#344b42}
+.speech-bubble::before{content:"";position:absolute;left:-8px;top:28px;width:13px;height:13px;transform:rotate(45deg);
+ background:#fff8e8;border-left:1px solid #c9c5aa;border-bottom:1px solid #c9c5aa}
+.speech-bubble h3{font-size:clamp(21px,2.5vw,34px);margin:0 0 5px}
+.speech-bubble p{font-size:clamp(15px,1.4vw,18px);line-height:1.7;margin:0;max-width:72ch}
+.zone-change{display:flex;flex-wrap:wrap;gap:5px 15px;border-top:1px solid #cfcab3;margin-top:10px;padding-top:9px;font-size:13px;color:#4a5d4e;font-weight:600}
+.budget{display:flex;align-items:baseline;gap:6px;color:#465b51;font-size:14px;white-space:nowrap}
+.budget strong{font:600 30px Arial,serif;color:#775a34}
+.lab-help{max-width:75ch;font-size:15px;margin-bottom:14px}
+.action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;border-top:1px solid #aebdb0}
+.action-card{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:11px;align-items:start;text-align:left;
+ padding:15px 4px;border:0;border-bottom:1px solid #b6c1b0;background:transparent;color:#263e37;cursor:pointer;font:inherit}
+.choice-indicator{display:grid;place-items:center;width:25px;height:25px;border:1px solid #94a99a;border-radius:50%;font:600 16px/1 Arial;color:#526a5b}
+.action-copy{display:grid;gap:3px;min-width:0}.action-copy strong{font:600 clamp(18px,1.6vw,23px)/1.3 "Songti SC","STSong",Arial,serif}
+.action-desc{font-size:14px;line-height:1.55;color:#50645a}
+.action-meta{font-size:12px;line-height:1.5;color:#725934;white-space:nowrap;padding-top:4px}
+.action-card[aria-pressed=true] .choice-indicator{background:linear-gradient(135deg,#416d58,#2a504b);color:#fff4dc;border-color:#416d58}
+.action-card[aria-pressed=true] .action-copy strong{color:#254d3d}
+.action-card:disabled{opacity:.55;cursor:not-allowed}
+.plan-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.lab-primary,.lab-quiet{min-height:44px;padding:9px 16px;font:600 15px/1.4 Arial,sans-serif;cursor:pointer}
+.lab-primary{background:linear-gradient(120deg,#31564c,#274751);color:#fff3dc;border:1px solid #34574c}
+.lab-primary span{margin-left:8px}.lab-primary:disabled,.lab-quiet:disabled{opacity:.55;cursor:not-allowed}
+.plan-controls p{margin:0;color:#4b6257;font-size:14px;line-height:1.5}
+.result-reasons{border-block:1px solid #b1bfb1;padding:12px 0;color:#42594d}
+.result-reasons summary{font-weight:600;cursor:pointer}.result-reasons ul{margin:8px 0 0;padding-left:22px}
+.lab-disclaimer{margin-top:32px;padding:16px 0;border-top:1px solid #aebdb0;color:#50635b;font-size:13px;line-height:1.65}
+.lab-disclaimer p{margin:4px 0;max-width:78ch}.lab-disclaimer a{color:#705531;text-decoration:underline;text-underline-offset:3px}
+.lab-footer{background:radial-gradient(ellipse at 90% 10%,#426c70,transparent 45%),linear-gradient(120deg,#1d3540,#254b50,#263d4a);padding:22px 5.5vw}
+.lab-footer>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:min(1220px,100%);margin:auto}
+.eco-lab-page :is(button,a):focus-visible{outline:2px solid #946d3c;outline-offset:3px}
+@media(hover:hover){.scene-pin:hover,.action-card:not(:disabled):hover .choice-indicator{border-color:#f8dfa6;box-shadow:0 2px 9px #29493e38}}
+@media(max-width:850px){.lab-main{padding-top:calc(70px + 28px)}.action-list{grid-template-columns:1fr}}
+@media(max-width:560px){
+ .lab-main{width:90vw;padding-bottom:38px}.lab-intro h1{font-size:clamp(36px,10vw,52px)}
+ .lab-section-title{align-items:start;flex-wrap:wrap;gap:5px}.lab-section-title h2{font-size:26px}
+ .scene-pin{padding:3px 6px 3px 3px;gap:3px;font-size:11px;min-height:34px}
+ .scene-pin b{width:21px;height:21px;font-size:10px}.pin-farm{left:17%;top:70%}.pin-coast{left:86%;top:58%}
+ .zone-story{grid-template-columns:86px minmax(0,1fr);gap:9px;padding:10px;margin-top:9px}
+ .speech-bubble{padding:11px}.speech-bubble::before{width:10px;height:10px;left:-6px;top:22px}
+ .speech-bubble h3{font-size:20px}.speech-bubble p{font-size:14px;line-height:1.6}
+ .zone-change{font-size:11px;gap:3px 8px}.character-stand img{width:100%}
+ .action-card{grid-template-columns:25px minmax(0,1fr);gap:7px 9px;padding:12px 0}
+ .action-meta{grid-column:2;padding:0}.plan-controls p{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-speck{animation:none;transition:none}.eco-lab-page *{scroll-behavior:auto!important}
+}
+/* On wider screens the botanical guide speaks directly over the landscape. */
+.scene-shell{position:relative}
+.scene-shell .zone-story{margin-top:12px}
+@media(min-width:951px){
+ .scene-shell .zone-story{
+  position:absolute;z-index:5;right:16px;top:16px;width:min(36%,410px);
+  grid-template-columns:clamp(58px,7vw,98px) minmax(0,1fr);gap:9px;
+  padding:10px;background:linear-gradient(135deg,#f8f0dff5,#e2eadbf5);
+  border:1px solid #d0c5a6;border-radius:3px;box-shadow:0 5px 20px #15312c38;
+ }
+ .scene-shell .character-stand img{max-height:108px}
+ .scene-shell .speech-bubble{padding:9px 11px}
+ .scene-shell .speech-bubble h3{font-size:19px;margin:0 0 3px}
+ .scene-shell .speech-bubble p{font-size:13px;line-height:1.55}
+ .scene-shell .speech-wrap .lab-kicker{font-size:10px;margin-bottom:4px}
+ .scene-shell .speech-bubble::before{top:22px;width:9px;height:9px;left:-6px}
+ .scene-shell .zone-change{font-size:11px;gap:3px 7px;margin-top:5px;padding-top:5px}
+}
+.water-glint{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.38;
+ background:radial-gradient(ellipse at 22% 25%,#c9efe748,transparent 12%),
+ radial-gradient(ellipse at 42% 54%,#caf0e84a,transparent 14%),
+ radial-gradient(ellipse at 59% 67%,#c1e6d841,transparent 12%),
+ radial-gradient(ellipse at 84% 65%,#c5f0e847,transparent 18%);
+ animation:water-glint-drift 7s ease-in-out infinite alternate}
+@keyframes water-glint-drift{from{transform:translate3d(-3px,0,0);opacity:.24}to{transform:translate3d(4px,-2px,0);opacity:.42}}
+@media(max-width:760px),(prefers-reduced-motion:reduce){.water-glint,.scene-speck{animation:none}}
+/* Comic dialogue: the plant and its speech balloon float without a containing card. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scene-shell .zone-story,.scene-shell .zone-story .character-stand{
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+.scene-shell .zone-story{padding:0;display:grid;grid-template-columns:clamp(78px,12vw,155px) minmax(0,1fr);align-items:center;gap:8px;margin-top:12px}
+.character-stand img{width:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 5px 7px #17372b38);
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 70%,transparent 99%);
+ mask-image:radial-gradient(ellipse at center,#000 70%,transparent 99%)}
+.scene-shell .speech-bubble{
+ background:linear-gradient(145deg,#fff9e9,#f3ebd5);border:2px solid #28483f;border-radius:22px 24px 22px 18px;
+ padding:clamp(12px,1.7vw,21px);box-shadow:2px 4px 0 #28483f55;color:#243d36;
+}
+.scene-shell .speech-bubble::before{
+ content:"";position:absolute;left:-10px;top:48%;width:17px;height:17px;transform:rotate(45deg);
+ background:#fff8e7;border-left:2px solid #28483f;border-bottom:2px solid #28483f;
+}
+.scene-shell .speech-bubble p{font-size:clamp(14px,1.3vw,18px);line-height:1.65;margin:0}
+.scene-shell .zone-change{margin-top:8px;padding-top:7px}
+@media(min-width:951px){
+ .scene-shell .zone-story{
+  top:18px;right:18px;width:min(39%,440px);grid-template-columns:minmax(75px,27%) minmax(0,1fr);
+  gap:3px;align-items:center;
+ }
+ .scene-shell .character-stand img{max-height:150px}
+ .scene-shell .speech-bubble{padding:11px 14px;border-radius:20px 24px 20px 17px}
+ .scene-shell .speech-bubble p{font-size:clamp(13px,1vw,16px);line-height:1.55}
+ .scene-shell .speech-bubble::before{top:42%;width:13px;height:13px;left:-8px}
+}
+@media(max-width:560px){
+ .scene-shell .zone-story{grid-template-columns:86px minmax(0,1fr);gap:5px;margin:10px 0 4px}
+ .scene-shell .speech-bubble{padding:11px 12px;border-radius:18px 20px 18px 15px}
+ .scene-shell .speech-bubble::before{width:12px;height:12px;left:-8px}
+}
+.score-overview[hidden]{display:none!important}
+.score-overview{
+ display:flex;align-items:center;gap:17px;margin:4px 0 14px;scroll-margin-top:100px;
+ border-bottom:1px solid #aebdb0;padding:0 0 13px;outline:none;
+}
+.score-dial{
+ width:72px;height:72px;border-radius:50%;padding:5px;flex:none;
+ background:conic-gradient(#487769 var(--score,0%),#c7d3c2 0);
+}
+.score-dial>span{
+ display:flex;align-items:baseline;justify-content:center;width:100%;height:100%;border-radius:50%;
+ background:linear-gradient(135deg,#f7edd8,#e2e9db);
+}
+.score-dial strong{align-self:center;font:600 27px/1 Arial,serif;color:#28493d}
+.score-dial small{align-self:center;font:600 10px/1 Arial;color:#52685b;margin-left:1px}
+.score-overview .lab-kicker{margin:0}
+.score-overview h3{font:600 clamp(20px,2.1vw,29px)/1.25 "Songti SC","STSong",Arial,serif;margin:2px 0;color:#29463c}
+.score-overview p:last-child,.score-method p{font-size:14px;line-height:1.6;color:#496054;margin:2px 0}
+.score-method{margin-top:12px;color:#42594d;font-size:14px;line-height:1.65}
+.score-method summary{cursor:pointer;font-weight:600}.score-method p{max-width:75ch;margin-top:5px}
+.scene-shell .speech-bubble::before{
+ left:-19px;top:38%;width:20px;height:25px;transform:none;
+ background:#28483f;border:0;clip-path:polygon(100% 0,0 62%,100% 100%);
+}
+.scene-shell .speech-bubble::after{
+ content:"";position:absolute;left:-14px;top:calc(38% + 4px);width:16px;height:17px;
+ background:#fff8e7;clip-path:polygon(100% 0,0 62%,100% 100%);pointer-events:none;
+}
+@media(max-width:560px){
+ .scene-shell .speech-bubble::before{left:-14px;width:15px;height:21px}
+ .scene-shell .speech-bubble::after{left:-10px;top:calc(38% + 4px);width:12px;height:13px}
+}
+/* The character sits below the scene, with no backing card or glow. */
+.scene-shell .zone-story{
+ position:static;display:flex;align-items:center;gap:clamp(9px,1.5vw,20px);
+ width:auto;max-width:710px;margin:14px 0 0;padding:0;
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+.scene-shell .character-stand{
+ display:block;flex:0 0 clamp(88px,12vw,155px);width:clamp(88px,12vw,155px);
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+.scene-shell .character-stand img{
+ display:block;width:100%;height:auto;max-height:none;object-fit:contain;
+ filter:none!important;mask-image:none!important;-webkit-mask-image:none!important;
+ mix-blend-mode:multiply;opacity:1;
+}
+.scene-shell .speech-wrap{flex:1;min-width:0;max-width:510px}
+.scene-shell .speech-bubble{
+ position:relative;background:linear-gradient(145deg,#fffdf2,#f8f0db);
+ border:2px solid #263d37;
+ border-radius:47% 50% 48% 45% / 49% 46% 52% 51%;
+ padding:clamp(20px,2.2vw,30px) clamp(28px,3.2vw,44px);
+ box-shadow:none;color:#263d37;
+}
+.scene-shell .speech-bubble p{font-size:clamp(15px,1.35vw,19px);line-height:1.6;margin:0}
+.scene-shell .speech-bubble::before{
+ content:"";position:absolute;left:-26px;top:auto;bottom:22px;width:29px;height:26px;
+ transform:none;clip-path:polygon(100% 0,0 90%,100% 100%);background:#263d37;border:0;
+}
+.scene-shell .speech-bubble::after{
+ content:"";position:absolute;left:-21px;top:auto;bottom:25px;width:24px;height:19px;
+ clip-path:polygon(100% 0,0 90%,100% 100%);background:#fcf5e4;pointer-events:none;
+}
+.scene-shell .zone-change{font-size:12px;gap:4px 10px}
+@media(max-width:560px){
+ .scene-shell .zone-story{gap:6px;margin-top:9px;align-items:center}
+ .scene-shell .character-stand{flex-basis:clamp(72px,24vw,105px);width:clamp(72px,24vw,105px)}
+ .scene-shell .speech-bubble{padding:15px 17px;border-radius:40% 48% 43% 38% / 35% 34% 36% 37%}
+ .scene-shell .speech-bubble p{font-size:14px;line-height:1.55}
+ .scene-shell .speech-bubble::before{left:-15px;width:18px;height:20px;bottom:18px}
+ .scene-shell .speech-bubble::after{left:-11px;width:14px;height:14px;bottom:21px}
+ .scene-shell .zone-change{font-size:10px}
+}
+/* A single continuous ink outline joins the balloon and its tail. */
+.scene-shell .speech-bubble{
+ background:url(assets/comic-balloon.svg) center / 100% 100% no-repeat!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:clamp(21px,2.5vw,34px) clamp(32px,4vw,55px) clamp(24px,2.8vw,38px) clamp(45px,5vw,68px);
+}
+.scene-shell .speech-bubble::before,.scene-shell .speech-bubble::after{content:none!important}
+@media(max-width:560px){
+ .scene-shell .speech-bubble{padding:18px 19px 21px 26px}
+}
+.character-filter-defs{position:absolute;pointer-events:none;width:0;height:0;overflow:hidden}
+.scene-shell .character-stand img{filter:url(#character-key)!important}
+.scene-shell .speech-bubble p{text-wrap:balance}
+/* Legend controls use exactly the same symbols as the landscape. */
+.mark-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.scene-tools,.layer-controls,.zoom-button,.zoom-zones{
+ display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+}
+.scene-tools{justify-content:space-between;gap:10px;margin:0 0 5px}
+.layer-controls>span{color:#425b50;font-size:14px;font-weight:600;margin-right:5px}
+.layer-controls button,.zoom-button,.zoom-zones button,#close-zoom{
+ border:1px solid #9cad9e;background:transparent;color:#304b40;
+ font:600 14px/1.3 Arial,sans-serif;cursor:pointer;min-height:40px;padding:6px 11px;
+}
+.layer-controls button,.zoom-button{display:inline-flex;align-items:center;gap:6px}
+.layer-controls button[aria-pressed=true],.zoom-zones button[aria-pressed=true]{
+ background:linear-gradient(130deg,#dbe9db,#bfd9ce);border-color:#587c6d;
+}
+.layer-controls svg{width:23px;height:23px;flex:none}
+.zoom-button svg,#open-zoom svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.layer-explainer{color:#465e53;font-size:14px;line-height:1.65;margin:0 0 11px;max-width:85ch}
+.scene-mark{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);
+ pointer-events:none;overflow:visible;transition:opacity .3s ease}
+.scene-mark.is-muted{opacity:0}
+[data-layer=nutrient] .scene-mark.plastic,[data-layer=plastic] .scene-mark.nutrient{display:none}
+.zoom-dialog{width:min(760px,94vw);max-height:90dvh;overflow:auto;border:1px solid #879c89;
+ padding:clamp(14px,3vw,28px);color:#28433a;background:linear-gradient(140deg,#faf1df,#dfe9df)}
+.zoom-dialog::backdrop{background:#172e2bb3;backdrop-filter:blur(3px)}
+.zoom-heading{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.zoom-heading h2{font:600 clamp(23px,3vw,34px)/1.2 "Songti SC","STSong",Arial,serif;margin:0}
+#close-zoom{font-size:24px;min-width:40px;padding:3px}
+.zoom-landscape{position:relative;overflow:hidden;aspect-ratio:1.85;border:1px solid #81998a;
+ background:linear-gradient(130deg,#749b80,#387f85)}
+.zoom-landscape img{position:absolute;display:block;height:auto;max-width:none;pointer-events:none}
+#zoom-marks{position:absolute;inset:0;pointer-events:none}
+#zoom-marks .scene-mark{width:clamp(20px,3.2vw,34px);height:clamp(20px,3.2vw,34px)}
+#zoom-description{font-size:15px;line-height:1.7;color:#40584d;margin:10px 0}
+.zoom-zones{margin-top:9px}
+@media(max-width:560px){
+ .scene-tools{align-items:start}.layer-controls{gap:4px}
+ .layer-controls>span{width:100%;font-size:12px}
+ .layer-controls button,.zoom-button{font-size:12px;padding:5px 7px;min-height:36px}
+ .layer-controls svg{width:18px;height:18px}
+ .scene-mark{width:15px;height:15px}
+ .layer-explainer{font-size:12px;line-height:1.55}
+ .zoom-landscape{aspect-ratio:1.45}
+}
+@media(prefers-reduced-motion:reduce){.scene-mark{transition:none}}
+.scene-mark{width:22px;height:22px;isolation:isolate}
+.scene-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.scene-mark.nutrient::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:-9px -18px;
+ background:radial-gradient(ellipse at center,#56dfed65 0%,#45d9eb32 35%,transparent 72%);
+}
+.scene-mark.plastic{filter:drop-shadow(0 1px 1px #38261185)}
+.real-actions{margin-top:12px;color:#42594d;font-size:14px;line-height:1.7}
+.real-actions summary{font-weight:600;cursor:pointer}
+.real-actions ul{margin:6px 0;padding-left:20px;max-width:75ch}
+@media(max-width:560px){
+ .watershed-photo .scene-mark{width:13px;height:13px}
+ .watershed-photo .scene-mark.nutrient::before{inset:-4px -7px}
+ .layer-controls{gap:5px}.scene-tools{gap:5px}
+}
+/* No illustrative pollution overlays: measurements live alongside the comic. */
+.zone-select{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0 0}
+.zone-select>span{font-size:14px;color:#486156;font-weight:600;margin-right:5px}
+.zone-select button{border:1px solid #9cad9e;background:transparent;color:#304b40;font:600 14px/1.3 Arial,sans-serif;min-height:40px;padding:7px 15px;cursor:pointer}
+.zone-select button[aria-pressed=true]{background:linear-gradient(130deg,#dbe9db,#bfd9ce);border-color:#587c6d}
+.concentration-panel{max-width:710px;margin:15px 0 0;border-top:1px solid #aebdb0;padding:15px 0 0}
+.concentration-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.concentration-heading h3{font:600 clamp(20px,2.4vw,28px)/1.3 'Songti SC','STSong',Arial,serif;color:#29463c}
+.concentration-heading span,.metric-note{font-size:13px;color:#52675b}
+.concentration-row{margin:11px 0}
+.concentration-row>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#324b40;margin-bottom:5px}
+.metric-value{font-variant-numeric:tabular-nums;font-weight:600}
+.metric-track{height:9px;border-radius:9px;background:#cbd6c8;overflow:hidden}
+.metric-track i{display:block;height:100%;border-radius:9px;transition:width .35s ease;background:linear-gradient(90deg,#39778b,#66b5bd)}
+[data-metric=plastic] .metric-track i{background:linear-gradient(90deg,#9e6433,#d59b4d)}
+.metric-note{line-height:1.55;margin:7px 0 0}
+@media(max-width:560px){.zone-select{gap:5px}.zone-select button{font-size:13px;padding:6px 11px}.concentration-panel{margin-top:11px}}
+@media(prefers-reduced-motion:reduce){.metric-track i{transition:none}}

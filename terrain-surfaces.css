@@ -1,0 +1,176 @@
+/* Final surface system: mineral paper, field contours and underwater light.
+   All contour lines are decorative, not scientific measurements. */
+:root{
+ --geo-paper:url(assets/mineral-grain.svg) 160px 160px repeat,
+   url(assets/terrain-light.svg) right top / min(1100px,100%) auto no-repeat,
+   radial-gradient(ellipse at 86% 12%,#d1e0d9 0,transparent 39%),
+   radial-gradient(ellipse at 12% 72%,#ead7b7 0,transparent 43%),
+   linear-gradient(132deg,#faf5e8 0%,#e6ebe2 47%,#f4e8d2 100%);
+ --geo-deep:url(assets/terrain-dark.svg) right center / min(1050px,100%) auto no-repeat,
+   radial-gradient(ellipse at 92% 10%,#426c70 0%,transparent 42%),
+   radial-gradient(ellipse at 8% 100%,#394d59 0%,transparent 52%),
+   linear-gradient(120deg,#1d3540 0%,#254b50 52%,#263d4a 100%);
+ --geo-archive:url(assets/mineral-grain.svg) 160px 160px repeat,
+   repeating-linear-gradient(90deg,transparent 0 59px,#48685e13 60px 61px),
+   repeating-linear-gradient(0deg,transparent 0 59px,#48685e10 60px 61px),
+   radial-gradient(ellipse at 87% 20%,#cbded6,transparent 45%),
+   linear-gradient(135deg,#f6efdf,#e3e9de 60%,#f0e2c9);
+}
+body:is(.research-page,.people-page,.person-page,.pub-page,.journey-page,.dispatch-page,.join-page){
+ background:var(--geo-paper)!important;
+}
+body:is(.people-page,.person-page){background:var(--geo-archive)!important}
+body:is(.journey-page,.pub-page){
+ background: url(assets/terrain-light.svg) right top / min(1050px,100%) auto no-repeat,
+   radial-gradient(ellipse at 6% 20%,#e4d7c2,transparent 42%),
+   radial-gradient(ellipse at 95% 66%,#d2e0e0,transparent 46%),
+   linear-gradient(145deg,#f8f2e6,#e8e8db 55%,#f3e7d4)!important;
+}
+body.join-page{
+ background:url(assets/mineral-grain.svg) 160px 160px repeat,
+   url(assets/terrain-light.svg) right top / min(1050px,100%) auto no-repeat,
+   radial-gradient(ellipse at 8% 26%,#ead6b6,transparent 42%),
+   radial-gradient(ellipse at 88% 55%,#c7ddd9,transparent 50%),
+   linear-gradient(145deg,#f9f2e4,#e8ebe1 52%,#f3e5ce)!important;
+}
+/* Let the site-wide surface show through broad editorial sections. */
+:is(.research-page .r-evidence,.research-page .r-atlas .r-evidence,
+ .dispatch-page .dispatch,.dispatch-page .dispatch-archive,.dispatch-page .dispatch-end,
+ .join-page .join-pathways,.join-page .join-faq,.pub-page .pub-lib-layout){
+ background:transparent!important;
+}
+.research-page .r-path::before{background:var(--geo-deep)!important}
+:is(.research-page .r-footer,.people-page .p-footer,.person-page .p-footer,
+ .journey-page .ex-footer,.pub-page .pub-footer,.join-page .join-footer){
+ background:var(--geo-deep)!important;
+}
+:is(.join-page .join-contact,.join-page .panel-intro,.join-page .join-hero-copy,
+ .dispatch-page .lead-story,.research-exhibition .ex-gallery){
+ background:var(--geo-deep)!important;
+}
+.join-page .join-contact{
+ border:1px solid #97ada36b;border-left:2px solid #bca47a;
+ grid-template-columns:minmax(0,1fr) minmax(190px,240px);
+ align-items:end;gap:clamp(20px,4vw,60px);
+}
+.join-page .contact-copy,.join-page .contact-actions{min-width:0}
+.join-page .contact-copy .copy-status:empty{display:none}
+.join-page .contact-email{display:flex;align-items:center;gap:12px;min-width:0}
+.join-page .contact-email a{min-width:0;overflow-wrap:anywhere}
+.join-page .contact-actions{
+ display:grid;grid-template-columns:1fr;align-self:end;align-items:stretch;
+ justify-items:stretch;gap:8px;
+}
+.join-page .contact-actions .jv-button{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ min-height:44px;padding:8px 13px;text-align:left;
+ background:linear-gradient(125deg,#f1dfbd,#d7c395)!important;color:#233945!important;
+}
+.join-page .contact-actions .contact-source{
+ display:flex;align-items:center;justify-content:flex-start;min-height:40px;
+ padding:5px 13px;margin:0;text-align:left;
+ border-bottom:1px solid #c9b88c9c;color:#f0e5ce!important;
+}
+.join-page .contact-actions :is(a,button):focus-visible{outline:2px solid #e6cc97;outline-offset:3px}
+.join-page .contact-actions .jv-button:hover{background:linear-gradient(125deg,#e1cca0,#f6e8ca)!important}
+.join-page .contact-actions .contact-source:hover{color:white!important}
+/* Selected panels retain different materials rather than a grid of identical cards. */
+.people-page .p-member .p-portrait-placeholder,
+.person-page .p-member .p-portrait-placeholder{
+ background:repeating-linear-gradient(90deg,transparent 0 23px,#6882791c 24px 25px),
+  repeating-linear-gradient(0deg,transparent 0 23px,#68827918 24px 25px),
+  radial-gradient(ellipse at 76% 18%,#d1dfd4,transparent 55%),
+  linear-gradient(145deg,#f0e6d3,#dce5d8)!important;
+}
+.research-exhibition .gallery-wall .gallery-piece[aria-pressed=true]{
+ background:linear-gradient(130deg,#f6edda,#e1e4d4)!important;
+}
+.dispatch-page .story-dialog{
+ background:var(--geo-paper)!important;
+}
+.join-page .header,.research-page .header,.people-page .header,.person-page .header{
+ background:linear-gradient(110deg,#f5eddef5,#e2eae2f5 75%,#d6e3def5)!important;
+}
+.home-page .header{background:transparent!important}
+@media(max-width:760px){
+ .join-page .join-contact{grid-template-columns:minmax(0,1fr);align-items:start;gap:15px}
+ .join-page .contact-actions{width:100%;max-width:320px;justify-self:start}
+ .join-page .contact-email{gap:7px;flex-wrap:wrap}
+ /* Smaller surfaces crop the decorative contour field rather than repainting on scroll. */
+ :root{
+  --geo-deep:url(assets/terrain-dark.svg) right center / auto 100% no-repeat,
+    radial-gradient(ellipse at 90% 8%,#426c70,transparent 46%),
+    linear-gradient(130deg,#203743,#294b50 55%,#283e4a);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .join-page .contact-actions a{transition:none!important}
+}
+/* Image-backed surfaces retain a tonal fallback; editorial spreads inherit the paper. */
+.home-page,.home-page .hero,.research-page .research-intro,.join-page .join-hero{
+ background-image:linear-gradient(135deg,#203c3b,#355b58 55%,#263d4a)!important;
+}
+.journey-page .research-exhibition,.research-page .r-ecosystems{
+ background:transparent!important;
+}
+.research-page .r-habitat,.research-page .r-direction-photo,.research-page .r-study-photo,
+.research-exhibition .piece-image,.people-page .p-portrait,.join-page .join-hero-art{
+ background-image:linear-gradient(135deg,#314a42,#536b58 55%,#344b53)!important;
+}
+.research-page .r-step.is-active{
+ background:linear-gradient(125deg,#244b40,#31594d 62%,#263f47)!important;
+}
+.join-page .contact-email #copy-email{color:#f0dfb9;border-color:#c5b68f;background:#243f49}
+.join-page .contact-email #copy-email:hover{background:#365862;color:#fff4db}
+.join-page .panel-intro h3{text-wrap:balance}
+html[data-edition="12"] body:not([class]){background:var(--geo-paper)!important}
+.person-page .p-profile-tabs{
+ background:linear-gradient(110deg,#f6eedff5,#dce8e1f5)!important;
+}
+.person-page .p-project{
+ background:radial-gradient(ellipse at 90% 8%,#d1e0d7,transparent 58%),
+   linear-gradient(135deg,#f4e9d7,#e3e9dc)!important;
+}
+.person-page .p-project:nth-child(even){
+ background:radial-gradient(ellipse at 90% 8%,#cbdcdd,transparent 58%),
+   linear-gradient(135deg,#eee7d8,#dce7e1)!important;
+}
+.dispatch-page .story-detail{
+ background:radial-gradient(ellipse at 90% 8%,#d5e0d8,transparent 55%),
+   linear-gradient(135deg,#f4ead8,#e3e7db)!important;
+}
+.join-page .contact-email #copy-email.is-copied{
+ background:linear-gradient(135deg,#31594d,#234b43);color:#e5f3d9;border-color:#a6c8a9;
+}
+/* Replace the isolated, ambiguous TEAM INDEX ruler with a useful directory shortcut. */
+.people-page .p-team-actions{
+ display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px;
+}
+.people-page .p-team-count{
+ display:inline-flex;align-items:baseline;gap:4px;color:#4f665a;font-size:.86rem;
+}
+.people-page .p-team-count strong{font:600 1.15rem/1 Arial,serif;color:#38584b}
+.people-page .p-team-actions a{
+ display:inline-flex;align-items:center;gap:5px;color:#72532e;font-size:.88rem;
+ text-decoration:underline;text-underline-offset:4px;
+}
+.people-page .p-team-actions a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+.people-page #members-heading{scroll-margin-top:100px}
+.people-page .p-intro{border-bottom:0}
+/* Personal portraits are distinct from the environmental masthead artwork. */
+.person-page .p-editorial-hero.has-portrait{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,260px);
+ align-items:center;gap:clamp(22px,5vw,76px);
+}
+.person-page .p-profile-portrait{
+ margin:0;min-width:0;position:relative;justify-self:end;width:100%;
+ padding:5px;border:1px solid #d4bd8d8c;background:linear-gradient(135deg,#355361,#253c42);
+}
+.person-page .p-profile-portrait img{
+ display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;
+}
+.person-page .p-profile-portrait figcaption{color:#e9dfc8;font-size:.68rem;letter-spacing:.08em;padding:4px 4px 1px}
+@media(max-width:700px){
+ .person-page .p-editorial-hero.has-portrait{grid-template-columns:1fr;gap:18px}
+ .person-page .p-profile-portrait{justify-self:start;width:min(180px,55vw);grid-row:1}
+}

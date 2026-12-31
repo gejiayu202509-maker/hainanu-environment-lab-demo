@@ -1,0 +1,91 @@
+/* Motion and interaction details for the editorial dispatch and collaboration pages.
+   Layout, meaning and initial visibility do not depend on these enhancements. */
+@keyframes nj-copy-rise {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes nj-folio-settle {
+  from { translate:0 15px; }
+  to { translate:0 0; }
+}
+
+/* Stagger the real introductory copy, rather than revealing the whole panel at once. */
+.join-page .join-hero-copy[data-ui-state="shown"] > *,
+.dispatch-page .lead-copy[data-ui-state="shown"] > * {
+  animation:nj-copy-rise .52s cubic-bezier(.2,.72,.24,1) both;
+}
+.join-page .join-hero-copy[data-ui-state="shown"] > :nth-child(2),
+.dispatch-page .lead-copy[data-ui-state="shown"] > :nth-child(2) { animation-delay:45ms; }
+.join-page .join-hero-copy[data-ui-state="shown"] > :nth-child(3),
+.dispatch-page .lead-copy[data-ui-state="shown"] > :nth-child(3) { animation-delay:95ms; }
+.join-page .join-hero-copy[data-ui-state="shown"] > :nth-child(n+4),
+.dispatch-page .lead-copy[data-ui-state="shown"] > :nth-child(n+4) { animation-delay:145ms; }
+
+/* Individual translate composes with the existing 3D folio transforms. */
+.dispatch-page .folio-art[data-ui-state="shown"] .folio {
+  animation:nj-folio-settle .68s cubic-bezier(.2,.72,.24,1) both;
+}
+.dispatch-page .folio-art[data-ui-state="shown"] .folio-back { animation-delay:30ms; }
+.dispatch-page .folio-art[data-ui-state="shown"] .folio-mid { animation-delay:85ms; }
+.dispatch-page .folio-art[data-ui-state="shown"] .folio-front { animation-delay:140ms; }
+.join-page .join-hero-art[data-ui-state="shown"] figcaption {
+  animation:nj-copy-rise .45s .14s ease-out both;
+}
+
+/* A selection brings in the panel in reading order, every time it changes. */
+.join-page .path-panel.is-active .panel-intro,
+.join-page .path-panel.is-active .path-steps li {
+  animation:nj-copy-rise .42s cubic-bezier(.2,.72,.24,1) both;
+}
+.join-page .path-panel.is-active .path-steps li:nth-child(1) { animation-delay:45ms; }
+.join-page .path-panel.is-active .path-steps li:nth-child(2) { animation-delay:95ms; }
+.join-page .path-panel.is-active .path-steps li:nth-child(3) { animation-delay:145ms; }
+.join-page .faq-list details[open] > p,
+.dispatch-page .story-entry[open] > .story-detail {
+  animation:nj-copy-rise .32s cubic-bezier(.2,.72,.24,1) both;
+}
+
+/* Focus remains distinct from hover. */
+.join-page :is(a,button,summary):focus-visible,
+.dispatch-page :is(a,button,summary,select):focus-visible,
+.story-dialog :is(a,button):focus-visible {
+  outline:2px solid #987343; outline-offset:4px;
+}
+.join-page .path-tabs a:focus-visible:after { transform:scaleX(1); }
+.join-page .faq-list summary:focus-visible span { transform:rotate(45deg); }
+.dispatch-page .story-row:focus-visible .row-arrow { background:#e9dfca; }
+.join-page .jv-button,.join-page #copy-email,
+.dispatch-page .row-arrow,.dispatch-page .filter-list button {
+  transition:background-color .22s, color .22s, border-color .22s, transform .28s cubic-bezier(.2,.72,.24,1);
+}
+.join-page :is(.jv-button,.jv-hero-link,#copy-email):active,
+.dispatch-page :is(.read-story,.story-row,.filter-list button):active { translate:0 1px; }
+
+@media (hover:hover) and (pointer:fine) {
+  .dispatch-page .story-row::after {
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+    background:linear-gradient(90deg,#a78349,#547864 65%,transparent);
+    transform:scaleX(0); transform-origin:left; transition:transform .3s cubic-bezier(.2,.72,.24,1);
+    pointer-events:none;
+  }
+  .dispatch-page .story-row:hover::after,.dispatch-page .story-row:focus-visible::after { transform:scaleX(1); }
+  .join-page .jv-button:hover { border-color:#547567; background:#34535d; }
+  .join-page .faq-list summary:hover span { background:#e8ddc4; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .join-page *, .join-page *::before, .join-page *::after,
+  .dispatch-page *, .dispatch-page *::before, .dispatch-page *::after,
+  .story-dialog *, .story-dialog *::before, .story-dialog *::after {
+    animation:none!important; transition:none!important;
+  }
+}
+
+/* Dialog content follows the drawer in short, readable beats. */
+@media (prefers-reduced-motion:no-preference) {
+  .story-dialog[open] .dialog-content > * {
+    animation:nj-copy-rise .42s cubic-bezier(.2,.72,.24,1) backwards;
+  }
+  .story-dialog[open] .dialog-content > :nth-child(2) { animation-delay:60ms; }
+  .story-dialog[open] .dialog-content > :nth-child(3) { animation-delay:105ms; }
+  .story-dialog[open] .dialog-body section { animation:nj-copy-rise .4s 130ms backwards; }
+}

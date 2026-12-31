@@ -1,0 +1,22 @@
+/* Image disclosure belongs to the existing footer or media controls. */
+.source-note-links{
+  display:inline-flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;
+  gap:8px 18px;min-width:0;
+}
+.source-note-link{
+  color:inherit!important;font-size:inherit!important;line-height:1.55;
+  text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:4px;
+  opacity:1;white-space:normal;
+}
+.source-note-link::after{display:none!important}
+.source-note-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+footer .source-note-link{color:#e2ebdf!important;font-size:.82rem!important}
+footer .source-note-links{color:#e2ebdf}
+.home-page .source-note-links{justify-content:flex-start;gap:6px;color:#e3eadf}
+.home-page .source-note-link{font-size:.68rem!important}
+.dispatch-end .source-note-links{justify-content:flex-start;color:#40574d}
+@media(max-width:700px){
+  .source-note-links{justify-content:flex-start;gap:7px 14px}
+  footer .source-note-link{font-size:.78rem!important}
+  .home-page .source-note-link{font-size:.62rem!important}
+}

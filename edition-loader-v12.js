@@ -1,0 +1,1 @@
+document.documentElement.dataset.edition='12';window.HNU_EDITION='12';document.write('<link rel="stylesheet" href="editions/v12.css"><link rel="stylesheet" href="edition-footer.css"><link rel="stylesheet" href="terrain-surfaces.css">');

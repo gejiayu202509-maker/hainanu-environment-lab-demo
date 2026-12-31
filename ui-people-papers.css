@@ -1,0 +1,76 @@
+/* Editorial motion for the people and research collections. No layout shifts. */
+@keyframes ui-collection-title-in {
+  from { opacity: .45; transform: translate3d(0, 9px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes ui-collection-detail-in {
+  from { opacity: .45; transform: translate3d(0, 5px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.people-page .p-intro, .person-page .p-person-hero,
+      .research-exhibition .ex-intro, .pub-page .pub-hero)[data-ui-state="shown"] h1 {
+    animation: ui-collection-title-in 560ms cubic-bezier(.2,.7,.2,1) 90ms both;
+  }
+  .people-page .p-member > .p-portrait,
+  .person-page .p-person-hero > .p-portrait {
+    overflow: hidden;
+  }
+  .people-page .p-member > .p-portrait img,
+  .person-page .p-person-hero > .p-portrait img {
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1), filter 350ms ease;
+  }
+  .people-page .p-member,
+  .pub-page .pub-result,
+  .research-exhibition .gallery-piece {
+    transition: translate 300ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms ease, border-color 250ms ease;
+  }
+  .pub-page .pub-result[open] dl,
+  .pub-page .pub-result details[open] dl,
+  .pub-page .pub-result details[open] .pub-record-links {
+    animation: ui-collection-detail-in 290ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .person-page .p-profile-tab::after,
+  .research-exhibition .ex-layer,
+  .pub-page .pub-theme-jump {
+    transition: color 220ms ease, border-color 220ms ease, transform 300ms cubic-bezier(.2,.7,.2,1);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .people-page .p-member:hover {
+    translate: 0 -3px;
+    border-color: #718b78;
+  }
+  .people-page .p-member:hover > .p-portrait img,
+  .person-page .p-person-hero:hover > .p-portrait img {
+    transform: scale(1.045);
+    filter: saturate(1.06);
+  }
+  .pub-page .pub-result:hover {
+    translate: 0 -3px;
+    border-color: #829987;
+    box-shadow: 0 9px 20px #203b2c16;
+  }
+  .research-exhibition .gallery-piece:not([aria-pressed="true"]):hover {
+    translate: 0 -2px;
+  }
+}
+:where(.people-page,.person-page,.research-exhibition,.pub-page)
+  :is(a,button,summary,select,input):focus-visible {
+  outline: 2px solid #a67d4a;
+  outline-offset: 3px;
+}
+.person-page .p-profile-tab[aria-selected="true"],
+.research-exhibition .ex-layer[aria-pressed="true"] {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .people-page .p-member, .people-page .p-member > .p-portrait img,
+  .person-page .p-person-hero > .p-portrait img,
+  .pub-page .pub-result, .research-exhibition .gallery-piece {
+    transition: none !important;
+    animation: none !important;
+    translate: none !important;
+  }
+}

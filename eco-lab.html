@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>流域守护实验 | 海南大学环境研究团队</title>
+<link rel="stylesheet" href="prism-motion-v6.css"><script src="prism-motion-v6.js"></script>
+<link rel="stylesheet" href="styles.css"><script src="edition-loader-v12.js"></script>
+<link rel="stylesheet" href="eco-lab.css"><link rel="stylesheet" href="site-depth.css">
+<script src="main.js" defer></script><script src="eco-lab-model.js" defer></script>
+<script src="eco-lab.js" defer></script><script src="site-depth.js" defer></script><link rel="stylesheet" href="site-language.css"><script src="site-language-auto.js" defer></script><script src="site-language-general.js" defer></script><script src="site-language-people.js" defer></script><script src="site-language-outputs.js" defer></script><script src="site-language-eco.js" defer></script><script src="site-language-review.js" defer></script><script src="site-language-people-review-a.js" defer></script><script src="site-language-people-review-b.js" defer></script><script src="site-language.js" defer></script></head>
+<body class="eco-lab-page"><header class="header stuck" id="header">
+<div class="nav-inner">
+<a href="index.html" class="brand" aria-label="返回首页">
+<img class="brand-emblem" src="assets/hnu-vi-shield.png" alt="海南大学官方校徽" width="40" height="50"><div class="brand-name">海南大学<span>HAINAN UNIVERSITY</span></div><i></i><div class="brand-unit">环境科学与工程学院<span>School of Environmental Science and Engineering</span></div>
+</a>
+<button class="nav-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+<nav id="nav" aria-label="主导航"><a href="index.html">首页</a><a href="research.html">研究方向</a><a href="people.html">团队成员</a><a href="publications.html">科研成果</a><a href="news-preview.html">团队动态</a><a href="join.html">加入与合作</a><a href="eco-lab.html" aria-current="page">科普互动</a></nav>
+</div></header>
+<main id="lab-main" class="lab-main">
+<svg class="character-filter-defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <filter id="character-key" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.85 -0.85 -0.85 0 2.3" result="keyed"/>
+  <feComposite in="keyed" in2="SourceAlpha" operator="in"/>
+ </filter>
+</defs></svg>
+<section class="lab-intro"><p class="lab-kicker"><span></span> 科普互动 / FIELD LAB</p>
+<h1>流域守护实验</h1><p class="lab-lead">流域是雨水汇入同一条河的区域。跟着水流，从农田走到海边，试试怎样减少污染。</p>
+<ol class="lab-steps" aria-label="玩法"><li><b>01</b> 看场景</li><li><b>02</b> 选行动</li><li><b>03</b> 看变化</li></ol></section>
+<section class="lab-map-section" aria-labelledby="map-title">
+ <div class="lab-section-title"><div><p class="lab-kicker">01 / WATERSHED</p><h2 id="map-title" tabindex="-1">跟着河流走</h2></div>
+ <p id="map-help">选择地点，查看水质指数和植物的解释。</p></div>
+ <div id="score-overview" class="score-overview" role="status" tabindex="-1" hidden>
+  <div class="score-dial" aria-hidden="true"><span><strong id="score-number">0</strong><small>/100</small></span></div>
+  <div><p class="lab-kicker">本次方案得分</p><h3 id="score-grade"></h3><p id="score-summary"></p></div>
+ </div>
+ <div id="scene-mode" class="scene-mode" role="group" aria-label="切换治理前后" hidden>
+  <span>查看场景</span><button type="button" data-mode="before" aria-pressed="false">治理前</button>
+  <button type="button" data-mode="after" aria-pressed="true">治理后</button>
+ </div>
+
+ <div class="scene-shell">
+ <div class="watershed-photo" id="watershed-photo">
+  <img class="watershed-image" src="assets/watershed-aerial.webp" alt="模拟航拍场景：河流从稻田流经红树林，汇入浅海海草床" width="1942" height="809" fetchpriority="high">
+
+ </div>
+ <div class="zone-select" role="group" aria-label="选择查看地点">
+  <span>查看地点</span>
+  <button type="button" data-zone="0" aria-pressed="true">农田</button>
+  <button type="button" data-zone="1" aria-pressed="false">红树林</button>
+  <button type="button" data-zone="2" aria-pressed="false">海草床</button>
+ </div>
+ <div class="zone-story" aria-live="polite">
+  <div class="character-stand"><img id="zone-character" src="assets/eco-character-rice.webp" alt="" width="520" height="520"></div>
+  <div class="speech-wrap">
+   <span id="zone-name" class="sr-only">上游农田</span>
+   <div class="speech-bubble"><p id="zone-explainer"></p></div>
+  </div>
+</div>
+ <section class="concentration-panel" aria-labelledby="concentration-title">
+  <div class="concentration-heading"><h3 id="concentration-title">这里的水质</h3><span id="concentration-zone"></span></div>
+  <div class="concentration-row" data-metric="nutrient">
+   <div><strong>多余养分</strong><span class="metric-value"></span></div>
+   <div class="metric-track" role="meter" aria-label="多余养分模拟浓度指数" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  </div>
+  <div class="concentration-row" data-metric="plastic">
+   <div><strong>塑料垃圾</strong><span class="metric-value"></span></div>
+   <div class="metric-track" role="meter" aria-label="塑料垃圾模拟浓度指数" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  </div>
+  <p class="metric-note">模拟浓度指数 0–100，数值越高表示污染压力越大，并非实测浓度。</p>
+ </section>
+ </div>
+
+
+</section>
+<section class="lab-result" id="lab-result" aria-labelledby="result-title" hidden>
+ <div class="lab-section-title"><div><p class="lab-kicker">03 / OUTCOME</p><h2 id="result-title" tabindex="-1">方案带来的变化</h2></div></div>
+ <p class="lab-help">切换「治理前 / 治理后」，再选地点，对比水质指数。</p>
+ <details class="result-reasons" open><summary>为什么会有这些变化？</summary><ul id="result-reasons"></ul></details>
+ <details class="real-actions" open><summary>现实中可以怎么做？</summary><ul id="real-actions"></ul></details>
+ <details class="score-method"><summary>分数怎么算？</summary><p>比较三个地点的多余养分和塑料垃圾各减少了多少，六项等权平均。以本场景 6 点资源内效果最好的方案为 100 分。分数只用于这个模拟，不代表真实治理效果。</p><p id="best-suggestion"></p></details>
+ <div class="plan-controls"><button type="button" id="revise-plan" class="lab-primary">调整方案</button><button type="button" id="restart-lab" class="lab-quiet">重新开始</button></div>
+</section>
+<section class="lab-plan" aria-labelledby="plan-title">
+ <div class="lab-section-title"><div><p class="lab-kicker">02 / ACTIONS</p><h2 id="plan-title" tabindex="-1">选保护行动</h2></div>
+ <div class="budget" aria-live="polite"><span>剩余资源</span><strong id="budget-left">6</strong><span>点</span></div></div>
+ <p class="lab-help">最多选两项，总共不超过 6 点。再点一次可以取消。</p>
+ <div id="action-list" class="action-list"></div><noscript><p>请启用 JavaScript 后体验互动实验。</p></noscript>
+ <div class="plan-controls"><button type="button" id="run-plan" class="lab-primary" disabled>看看治理结果 <span aria-hidden="true">→</span></button>
+ <button type="button" id="clear-plan" class="lab-quiet">清空选择</button><p id="plan-hint" role="status">先选一项行动，就可以查看结果。</p></div>
+</section>
+<aside class="lab-disclaimer"><strong>关于这个实验</strong><p>场景和水质指数变化均为简化模拟，不代表真实测量或治理费用。真实治理需要长期监测和专业评估。</p><a href="research.html">了解团队研究方向 ↗</a></aside>
+</main><footer class="lab-footer"><div><strong>海南大学 · 环境科学与工程学院</strong><a href="index.html">返回首页 ↗</a></div></footer>
+</body></html>

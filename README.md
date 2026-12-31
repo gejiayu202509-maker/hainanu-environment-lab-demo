@@ -1,3 +1,3 @@
-# Hainan University Environmental Research Team — Demo
+# Environmental research team website demo
 
-Unofficial website design preview. The site is not an official university publication. Final content and hosting are subject to university review.
+Unofficial bilingual design preview for review. Not an official Hainan University publication. Content and imagery require review before formal institutional release.

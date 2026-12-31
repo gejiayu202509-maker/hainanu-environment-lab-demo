@@ -1,0 +1,42 @@
+/* Field pigments: warm paper, ink, and restrained research-area accents. */
+.pub-archive {
+  --pub-dark:#223943; --pub-border:#d6d3cc; --pub-muted:#53636b;
+  --pub-cream:#f7f4ed; --ink:#24353b; background:#f7f4ed; color:#24353b;
+}
+.pub-archive .header.stuck {background:#f7f4edf5;color:#24353b}
+.pub-archive .pub-theme-jump {
+  --field:#506d55;--wash:#e8eee4;--field-ink:#344b3b;
+  background:var(--wash);color:var(--field-ink);border:0;border-bottom:2px solid transparent;
+}
+.pub-archive .pub-theme-jump[data-theme=""] {--field:#283f49;--wash:#e5e9e9;--field-ink:#293f48}
+.pub-archive .pub-theme-jump[data-theme="赋存特征与溯源分析"] {--field:#42697a;--wash:#e4edf0;--field-ink:#304f5d}
+.pub-archive .pub-theme-jump[data-theme="界面行为与迁移归趋"] {--field:#506d55;--wash:#e7eee3;--field-ink:#344b3b}
+.pub-archive .pub-theme-jump[data-theme="环境风险与健康效应"] {--field:#985d42;--wash:#f2e6da;--field-ink:#70442f}
+.pub-archive .pub-theme-jump[data-theme="防控技术集成"] {--field:#6e607b;--wash:#ede7ef;--field-ink:#51455c}
+.pub-archive .pub-theme-jump[aria-pressed=true] {background:var(--field);color:#fff;border-bottom-color:var(--field)}
+.pub-archive .pub-theme-jump:hover {border-bottom-color:var(--field)}
+.pub-archive .pub-theme-jump small {opacity:.9}
+.pub-archive .pub-result {--field:#506d55;background:#fffdf8;border:1px solid #dedbd3;border-top:0;box-shadow:none}
+.pub-archive .pub-result-theme-1 {--field:#42697a}
+.pub-archive .pub-result-theme-2 {--field:#506d55}
+.pub-archive .pub-result-theme-3 {--field:#985d42}
+.pub-archive .pub-result-theme-4 {--field:#6e607b}
+.pub-archive .pub-result:before {background:var(--field);height:3px;z-index:0}
+.pub-archive .pub-result-theme {color:var(--field)}
+.pub-archive .pub-result-theme>span {background:var(--field)}
+.pub-archive .pub-result-index,.pub-archive .pub-result-meta strong {color:var(--field)}
+.pub-archive .pub-result details {background:#f1eee6;border-color:#dedbd3}
+.pub-archive .pub-result details[open] {background:#fffdf8}
+.pub-archive .pub-result-body:after {border-color:var(--field);opacity:.09}
+.pub-archive .pub-hero-number,.pub-archive .pub-archive-stat strong,.pub-archive .pub-kicker {color:#405766}
+.pub-archive .pub-year-guide button[aria-pressed=true] {background:#e2e8e8;color:#294654;border-color:#405e6c}
+.pub-archive .pub-footer {background:#223943!important}
+.pub-archive .pub-result {overflow-wrap:anywhere}
+.pub-archive .pub-result h3 {line-height:1.42;letter-spacing:-.02em}
+.pub-citation-authors {font-size:.82rem;line-height:1.55;color:#57666b;margin:8px 0 0!important}
+.pub-record-links {display:flex;flex-wrap:wrap;gap:8px 15px;padding:4px 0 6px}
+.pub-record-links a,.pub-member-link {color:#315b69;text-decoration:underline;text-underline-offset:3px;font-size:.8rem}
+.pub-record-links a:hover,.pub-member-link:hover {color:#92583e}
+.pub-archive .pub-year-guide {scrollbar-width:thin}
+.pub-archive .pub-results {scroll-margin-top:100px}
+.pub-archive .pub-type-tag {border-radius:2px}

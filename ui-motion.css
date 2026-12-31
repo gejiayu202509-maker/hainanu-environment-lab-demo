@@ -1,0 +1,52 @@
+/* Shared motion language: real content rises in reading order, never a blocking overlay. */
+@keyframes ui-rise {
+  from { opacity:.15; translate:0 20px; scale:.99; }
+  to { opacity:1; translate:0 0; scale:1; }
+}
+@keyframes ui-stack-rise {
+  from { opacity:.12; translate:0 16px; }
+  to { opacity:1; translate:0 0; }
+}
+@keyframes ui-swap-in {
+  from { opacity:.32; translate:0 10px; }
+  to { opacity:1; translate:0 0; }
+}
+[data-ui-enter] { --ui-delay:0ms; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-ui-enter="block"][data-ui-state="waiting"] {
+    opacity:0;translate:0 20px;scale:.99;
+  }
+  [data-ui-enter="block"][data-ui-state="shown"] {
+    animation:ui-rise 600ms cubic-bezier(.22,.72,.25,1) var(--ui-delay,0ms) backwards;
+  }
+  [data-ui-enter="stack"][data-ui-state="waiting"] > * { opacity:0; }
+  /* Page-specific styles can refine this low-specificity baseline. */
+  :where([data-ui-enter="stack"][data-ui-state="shown"]) > * {
+    animation:ui-stack-rise 560ms cubic-bezier(.22,.72,.25,1) backwards;
+  }
+  :where([data-ui-enter="stack"][data-ui-state="shown"]) > :nth-child(2) { animation-delay:65ms; }
+  :where([data-ui-enter="stack"][data-ui-state="shown"]) > :nth-child(3) { animation-delay:125ms; }
+  :where([data-ui-enter="stack"][data-ui-state="shown"]) > :nth-child(4) { animation-delay:180ms; }
+  :where([data-ui-enter="stack"][data-ui-state="shown"]) > :nth-child(n+5) { animation-delay:225ms; }
+  /* Keyboard focus must never land on an invisible control. */
+  [data-ui-instant], [data-ui-instant] > * {
+    animation:none!important;opacity:1!important;translate:none!important;scale:none!important;
+  }
+  .ui-swap-in { animation:ui-swap-in 380ms cubic-bezier(.22,.72,.25,1) backwards!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-ui-enter], [data-ui-enter] > *, .ui-swap-in {
+    opacity:1!important;translate:none!important;scale:none!important;
+    animation:none!important;transition:none!important;
+  }
+}
+@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
+  @keyframes ui-rise {
+    from { opacity:.22;translate:0 13px;scale:.995; }
+    to { opacity:1;translate:0 0;scale:1; }
+  }
+  @keyframes ui-stack-rise {
+    from { opacity:.2;translate:0 11px; }
+    to { opacity:1;translate:0 0; }
+  }
+}

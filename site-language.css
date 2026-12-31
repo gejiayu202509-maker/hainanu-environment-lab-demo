@@ -1,0 +1,37 @@
+.site-language-toggle{
+ font:600 13px/1 Arial,sans-serif;color:inherit;background:transparent;
+ border:1px solid currentColor;border-radius:20px;padding:7px 10px;
+ white-space:nowrap;cursor:pointer;opacity:.9;flex:none;order:3;
+}
+.site-language-toggle:hover,.site-language-toggle:focus-visible{opacity:1}
+.header .nav-inner{gap:clamp(10px,1.4vw,24px)}
+@media(max-width:960px){
+ .header .nav-inner .site-language-toggle{order:1;margin-left:auto}
+ .header .nav-toggle{order:2}.header nav{order:3}
+}
+/* English labels are longer. Keep the brand compact and use the menu earlier. */
+html[lang=en] .header .brand-name{font-size:clamp(15px,1.3vw,21px);letter-spacing:.01em;white-space:nowrap}
+html[lang=en] .header .brand-name span,
+html[lang=en] .header .brand-unit span{display:none}
+html[lang=en] .header .brand-unit{font:600 13px/1.25 Arial,sans-serif;letter-spacing:0;max-width:165px;white-space:normal}
+html[lang=en] .header nav{gap:clamp(10px,1.3vw,22px)}
+html[lang=en] .header nav a{font-size:clamp(13px,1vw,15px);white-space:nowrap}
+@media(max-width:1180px){
+ html[lang=en] .header .nav-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;border:0;color:inherit;width:42px;height:46px}
+ html[lang=en] .header .nav-toggle span{width:23px;height:1px;background:currentColor}
+ html[lang=en] .header .nav-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+ html[lang=en] .header .nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+ html[lang=en] .header nav{display:none}
+ html[lang=en] .header nav.open{display:grid;position:absolute;left:0;right:0;top:70px;padding:12px 5.5vw 22px;background:#f8f8f3fa;color:#172e2b;gap:0;box-shadow:0 9px 22px #122e2915}
+ html[lang=en] .header nav.open a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid #8882;font-size:15px}
+ html[lang=en] .header .site-language-toggle{order:1;margin-left:auto}
+ html[lang=en] .header .nav-toggle{order:2}
+}
+@media(min-width:961px) and (max-width:1180px){
+ html[lang=en] .header nav.open{top:84px}
+}
+@media(max-width:650px){
+ html[lang=en] .header .brand-unit,html[lang=en] .header .brand i{display:none}
+ html[lang=en] .header .brand{gap:7px}
+ html[lang=en] .header .brand-emblem{width:29px;height:36px}
+}
